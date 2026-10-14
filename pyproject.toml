@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hw2live"
+version = "0.1.0"
+description = "Pull projects off a Digitakt II, RC-505 and RC-600 and build labeled Ableton Live Sets"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "soundfile>=0.12",
+]
+
+[project.optional-dependencies]
+# The AI listening stage (CLAP). Optional: a few hundred MB download on first use.
+ai = [
+    "torch>=2.1",
+    "transformers>=4.40",
+]
+dev = ["pytest>=7"]
+
+[project.scripts]
+hw2live-label = "hw2live.labeler.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["hw2live*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
