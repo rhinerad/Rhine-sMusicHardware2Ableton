@@ -69,3 +69,7 @@ pip install -e ".[dev]" && pytest
 
 The tests use synthetic sounds. If PyTorch is installed, the AI-stage tests run on a tiny
 random model, which checks the plumbing only, not accuracy.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
